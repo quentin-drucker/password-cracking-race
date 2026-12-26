@@ -1,5 +1,7 @@
 # Password Cracking Race
 
+https://github.com/user-attachments/assets/ea35ac40-bfb1-4017-bcfd-5a02f70700f6
+
 [![A roll of yellow paper tape knocks down password cards one after another while the guess counter runs into the billions](docs/race.webp)](https://quentin-drucker.github.io/password-cracking-race/trailer.mp4)
 
 **[Play it in your browser](https://quentin-drucker.github.io/password-cracking-race/)** · [Watch the trailer in full quality](https://quentin-drucker.github.io/password-cracking-race/trailer.mp4)
