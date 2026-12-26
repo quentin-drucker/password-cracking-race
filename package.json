@@ -1,0 +1,21 @@
+{
+  "name": "password-cracking-race",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Your graphics card races through made-up passwords, one millimeter of paper tape per guess.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

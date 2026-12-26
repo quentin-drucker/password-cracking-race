@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Password Cracking Race</title>
+<meta name="description" content="Your graphics card races through made-up passwords, one millimeter of paper tape per guess. See why length wins.">
+<meta property="og:title" content="Password Cracking Race">
+<meta property="og:description" content="Your graphics card races through made-up passwords, one millimeter of paper tape per guess. See why length wins.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quentin-drucker.github.io/password-cracking-race/">
+<meta property="og:image" content="https://quentin-drucker.github.io/password-cracking-race/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeb09a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317645a'/%3E%3Cpath d='M16 24h14v4H16z' fill='%23f7cd46'/%3E%3Ccircle cx='15' cy='16' r='12' fill='%23f7cd46'/%3E%3Ccircle cx='15' cy='16' r='4.500' fill='%23d93a4a'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="mat" role="img" aria-label="A cutting mat printed with powers of ten. A roll of paper tape unrolls across it, one millimeter for every guess, knocking down password cards on the way past paper landmarks."></canvas>
+
+<header>
+  <h1>Password Cracking Race</h1>
+  <p id="news" role="status">Every guess is one millimeter of tape. Start the race, or drag the yellow roll.</p>
+</header>
+<nav aria-label="Page">
+  <button id="how">How it works</button>
+  <button id="reset">Reset</button>
+  <button id="sound" aria-pressed="false">Mute</button>
+</nav>
+
+<main>
+  <section id="race" aria-label="The race">
+    <button id="go">Start the race</button>
+    <dl>
+      <div><dt id="countName">Guesses made</dt><dd id="count">0</dd></div>
+      <div><dt>Tape used</dt><dd id="tape">0 mm</dd></div>
+      <div><dt id="clockName">Time</dt><dd id="clock">0 seconds</dd></div>
+    </dl>
+    <label for="pull"><span>Roll the tape ahead</span><input id="pull" type="range" min="0" max="34" step="0.01" value="0"></label>
+  </section>
+
+  <section id="yours" aria-label="Your pink card">
+    <h2>Your pink card</h2>
+    <div class="keys">
+      <button id="less" aria-label="Shorter">−</button>
+      <output id="size">8 letters</output>
+      <button id="more" aria-label="Longer">+</button>
+    </div>
+    <label>Made from
+      <select id="kind">
+        <option value="lower">Lowercase letters</option>
+        <option value="mixed">Letters and digits</option>
+        <option value="full" selected>The full keyboard</option>
+        <option value="words">Random words</option>
+        <option value="pattern">A word and a year</option>
+      </select>
+    </label>
+    <p id="verdict"></p>
+  </section>
+
+  <section id="who" aria-label="Who is guessing">
+    <label>Who is guessing
+      <select id="attacker">
+        <option value="you">This computer</option>
+        <option value="rig">Eight-card cracking rig</option>
+        <option value="slow">Same rig, slow hash</option>
+      </select>
+    </label>
+    <p id="speed">Measuring…</p>
+  </section>
+</main>
+<div id="toast" role="status" hidden><span>Everything is back to the start.</span> <button id="undo">Undo</button></div>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog"><button aria-label="Close">Close</button></form>
+  <h2 id="aboutTitle">How it works</h2>
+  <h3>A site should never store your password</h3>
+  <p>It stores a hash: a fingerprint that is easy to make and practically impossible to run backward. Change one letter and the whole fingerprint changes.</p>
+  <div id="prints"><p><b></b><code></code></p><p><b></b><code></code></p><button type="button" id="nudge">Change one letter</button></div>
+  <h3>So a thief guesses</h3>
+  <p>With a stolen list of fingerprints, the thief hashes a guess, compares, and tries the next one. This page really does that. Your <span id="engine">graphics card</span> hashes every lowercase password with SHA-256, shortest first, looking for the ones on the cards. The page makes those passwords up at random, and nothing leaves your computer.</p>
+  <h3>Length multiplies</h3>
+  <p>One more lowercase letter means 26 times the guesses. The mat is printed in powers of ten, so each letter is the same step along it, but the work behind that step keeps growing. Symbols help too. They make each step longer, and adding steps soon wins.</p>
+  <h3>Only if it is random</h3>
+  <p>Thieves try common words, names, years and favorite endings first. Set your pink card to “A word and a year” to see how little its length counts. That card assumes 100,000 common words and 100 years.</p>
+  <h3>What to do with this</h3>
+  <p>Let a password manager make long random passwords, a different one for each site. For the few you must remember, use five or more words picked at random.</p>
+  <h3>Small print</h3>
+  <p>Times are for trying every possibility; on average a password falls halfway. They apply to stolen lists, not login pages, which can limit tries. The rig is eight RTX 4090 cards at published hashcat speeds, rounded: 22 billion SHA-256 guesses a second each. The slow hash is bcrypt at work factor 10, scaled from a published 180,000 a second at work factor 5. Random words come from a 7,776-word list.</p>
+</dialog>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
