@@ -164,6 +164,10 @@ const setMute = on => { sound.mute(on); $('sound').textContent = on ? 'Unmute' :
 $('sound').onclick = () => { const on = $('sound').getAttribute('aria-pressed') !== 'true'; sound.wake(); setMute(on); localStorage.setItem('race-muted', on ? 1 : ''); };
 setMute(!!localStorage.getItem('race-muted'));
 
+// Browsers allow sound only after a first touch or key, and that may be a drag
+for (const e of ['pointerup', 'keydown']) addEventListener(e, sound.wake, true);
+addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') sound.wake(); }, true);
+
 // How it works
 let word = make(8, LOWER);
 function prints(next) {
