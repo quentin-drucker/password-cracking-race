@@ -1,8 +1,8 @@
 # Password Cracking Race
 
-[![A roll of yellow paper tape knocks down password cards on a green cutting mat, in front of paper models of the Earth, Moon and Sun](public/preview.jpg)](https://quentin-drucker.github.io/password-cracking-race/)
+[![A roll of yellow paper tape knocks down password cards one after another while the guess counter runs into the billions](docs/race.webp)](https://quentin-drucker.github.io/password-cracking-race/trailer.mp4)
 
-**[Play it in your browser](https://quentin-drucker.github.io/password-cracking-race/)**
+**[Play it in your browser](https://quentin-drucker.github.io/password-cracking-race/)** · [Watch the trailer in full quality](https://quentin-drucker.github.io/password-cracking-race/trailer.mp4)
 
 See why length wins. Your graphics card tries billions of made-up passwords, and every guess is one millimeter of paper tape unrolling across a cutting mat: past the Eiffel Tower, around the Earth, on toward the Moon.
 
